@@ -13,6 +13,10 @@
 
 // Write the types Id, Point and Labels here.
 
+type Id = number;
+type Point = {x:number; y:number};
+type Labels = Record<string, string>;
+
 const labels: Labels = { draft: "Draft", published: "Published" };
 const start: Point = { x: 1, y: 2 };
 const end: Point = { x: 4, y: 6 };

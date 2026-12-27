@@ -10,18 +10,22 @@
 // Expected result:
 // npx tsc --noEmit prints nothing
 
-const form = document.querySelector("#post-form");
-const titleInput = document.querySelector("#title");
+const form = document.querySelector<HTMLFormElement>("#post-form");
+const titleInput = document.querySelector<HTMLInputElement>("#title");
 const message = document.querySelector("#message");
 
-function handleSubmit(event) {
+function handleSubmit(event: SubmitEvent): void {
   event.preventDefault();
+  if(!titleInput || !message){
+    return
+  }
   message.textContent = "Saved: " + titleInput.value;
   titleInput.value = "";
 }
 
-form.addEventListener("submit", handleSubmit);
+form?.addEventListener("submit", handleSubmit);
 
-titleInput.addEventListener("input", (event) => {
-  console.log(event.target.value);
+titleInput?.addEventListener("input", (event) => {
+  const target = event.target as HTMLInputElement;
+  console.log(target.value);
 });

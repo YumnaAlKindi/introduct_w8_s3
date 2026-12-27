@@ -26,8 +26,78 @@
 // empty
 
 // Step 1: write Status and Book here.
+type Status = "available" | "borrowed";
+
+interface Book {
+  id: number;
+  title: string;
+  author: string;
+  year: number;
+  status: Status;
+  borrowedBy?: string;
+}
 
 // Steps 2 to 9: write the functions here.
+
+
+function addBook(books: Book[], title: string, author: string, year: number): Book[] {
+  return [...books, { id: books.length + 1, title, author, year, status: "available" }];
+}
+
+function findByAuthor(books: Book[], author: string): Book[] {
+  return books.filter((book) => book.author === author);
+}
+
+function findById(books: Book[], id: number): Book | undefined {
+  return books.find((book) => book.id === id);
+}
+
+function borrowBook(books: Book[], id: number, person: string): Book[] {
+  const found = findById(books, id);
+
+  if (found === undefined || found.status === "borrowed") {
+    return books;
+  }
+
+  return books.map((book) =>
+    book.id === id ? { ...book, status: "borrowed", borrowedBy: person } : book
+  );
+}
+
+function returnBook(books: Book[], id: number): Book[] {
+  return books.map((book) =>
+    book.id === id ? { ...book, status: "available", borrowedBy: undefined } : book
+  );
+}
+
+function countByStatus(books: Book[]): Record<Status, number> {
+  const counts: Record<Status, number> = { available: 0, borrowed: 0 };
+
+  for (const book of books) {
+    counts[book.status] += 1;
+  }
+
+  return counts;
+}
+
+function describe(book: Book): string {
+  const end = book.status === "borrowed" ? "borrowed by " + (book.borrowedBy ?? "unknown") : "available";
+
+  return book.title + " by " + book.author + " (" + book.year + ") - " + end;
+}
+
+function oldest(books: Book[]): Book | undefined {
+  let result: Book | undefined;
+
+  for (const book of books) {
+    if (result === undefined || book.year < result.year) {
+      result = book;
+    }
+  }
+
+  return result;
+}
+
 
 let books: Book[] = [];
 books = addBook(books, "Dune", "Frank Herbert", 1965);

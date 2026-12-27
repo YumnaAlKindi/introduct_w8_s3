@@ -9,11 +9,12 @@
 // Expected result:
 // npx tsc --noEmit prints nothing
 
-const nameInput = document.getElementById("name");
-const saveButton = document.querySelector("#save");
+const nameInput = document.querySelector<HTMLInputElement>("#name");
+const saveButton = document.querySelector<HTMLInputElement>("#save");
 const list = document.getElementById("list");
 
 function save(): void {
+  if (!nameInput || !saveButton || !list){return}
   const name = nameInput.value.trim();
   const item = document.createElement("li");
 
@@ -22,4 +23,6 @@ function save(): void {
   saveButton.disabled = true;
 }
 
-saveButton.addEventListener("click", save);
+if (saveButton){
+  saveButton.addEventListener("click", save)
+}

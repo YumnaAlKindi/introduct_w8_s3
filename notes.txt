@@ -1,0 +1,10 @@
+- type script is js with types
+- Angular uses js
+- browser cannot run typescript, there is a tool that removes the types.
+- Types cannot check the data that arrices while the program runs, it checks only before the types are removed
+
+- npx tsc --> checks for types mistakes 
+- npx tsx -->  runs the program, doesnt check types 
+
+- any --> you can do anything, type script does not check it
+- unknown --> you can hold any valuem but you must check its type before using it
